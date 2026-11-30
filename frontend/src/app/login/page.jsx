@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import "@/app/login/login.css";
+import "./login.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 export default function Login() {
@@ -44,8 +44,6 @@ export default function Login() {
                 ? `${baseURL}/auth/login`
                 : `${baseURL}/api/auth/login`;
 
-            console.log("Enviando login para:", enderecoAPI);
-
             const resposta = await fetch(enderecoAPI, {
                 method: "POST",
                 headers: {
@@ -57,12 +55,10 @@ export default function Login() {
                 })
             });
 
-            const tipoConteudo =
-                resposta.headers.get("content-type");
+            const tipoConteudo = resposta.headers.get("content-type");
 
             if (!tipoConteudo?.includes("application/json")) {
                 const texto = await resposta.text();
-
                 console.error("Resposta da API:", texto);
 
                 throw new Error(
@@ -80,12 +76,7 @@ export default function Login() {
             }
 
             if (!dados.token || !dados.usuario) {
-                setMensagem("Resposta inválida do servidor.");
-                return;
-            }
-
-            if (!dados.token) {
-                throw new Error("A API não retornou o token de autenticação.");
+                throw new Error("Resposta inválida do servidor.");
             }
 
             localStorage.setItem("token", dados.token);
@@ -101,7 +92,6 @@ export default function Login() {
 
         } catch (erro) {
             console.error("Erro ao realizar login:", erro);
-            console.error("Erro ao realizar login:", erro);
 
             setMensagem(
                 erro.message ||
@@ -114,78 +104,96 @@ export default function Login() {
     }
 
     return (
-        <section className="page-login">
+        <main className="page-login">
 
-            <div className="lado-esquerdo">
+            {/* LADO ESQUERDO */}
 
-                <div className="img-lado-esquerdo">
-                    <img
-                        className="img-logo"
-                        src="/imagens/logo.png"
-                        alt="Logo AlertABC"
-                    />
-                </div>
+            <section className="lado-esquerdo">
 
-                <div className="text-lado-esquerdo">
-                    <h1>
-                        Mais informação
-                        <span className="quebra-linha">
-                            para uma cidade
-                        </span>
-                        <span className="quebra-linha">
-                            mais segura.
-                        </span>
-                    </h1>
+                <div className="container-text-lado-esquerdo">
 
-                    <p>
-                        Acompanhe, registre e consulte relatos de
-                        <span className="quebra-linha">
-                            ocorrências por região. Juntos por uma
-                        </span>
-                        <span> comunidade mais informada.</span>
-                    </p>
-                </div>
-
-                <div className="icon-lado-esquerdo">
-
-                    <div className="icon">
-                        <i className="bi bi-geo-alt"></i>
-                        <h3>Mapa interativo</h3>
-                        <p>
-                            Visualize relatos por
-                            <span className="quebra-linha">
-                                localização.
-                            </span>
-                        </p>
+                    <div className="img-lado-esquerdo">
+                        <img
+                            className="img-logo"
+                            src="/imagens/logo.png"
+                            alt="Logo AlertABC"
+                        />
                     </div>
 
-                    <div className="icon">
-                        <i className="bi bi-file-earmark-plus"></i>
-                        <h3>Registro de relatos</h3>
-                        <p>
-                            Compartilhe informações
+                    <div className="text-lado-esquerdo">
+
+                        <h1>
+                            Mais informação
                             <span className="quebra-linha">
-                                com a comunidade.
+                                para uma cidade
+                            </span>
+                            <span className="quebra-linha">
+                                mais segura.
+                            </span>
+                        </h1>
+
+                        <p>
+                            Acompanhe, registre e consulte relatos de
+                            <span className="quebra-linha">
+                                ocorrências por região. Juntos por uma
+                            </span>
+                            <span>
+                                comunidade mais informada.
                             </span>
                         </p>
+
                     </div>
 
-                    <div className="icon">
-                        <i className="bi bi-shield-check"></i>
-                        <h3>Transparência</h3>
-                        <p>
-                            Consulte informações
-                            <span className="quebra-linha">
-                                de forma acessível.
-                            </span>
-                        </p>
+                    <div className="icon-lado-esquerdo">
+
+                        <div className="icon">
+                            <i className="bi bi-geo-alt"></i>
+
+                            <h3>Mapa interativo</h3>
+
+                            <p>
+                                Visualize relatos por
+                                <span className="quebra-linha">
+                                    localização.
+                                </span>
+                            </p>
+                        </div>
+
+                        <div className="icon">
+                            <i className="bi bi-file-earmark-plus"></i>
+
+                            <h3>Registro de relatos</h3>
+
+                            <p>
+                                Compartilhe informações
+                                <span className="quebra-linha">
+                                    com a comunidade.
+                                </span>
+                            </p>
+                        </div>
+
+                        <div className="icon">
+                            <i className="bi bi-shield-check"></i>
+
+                            <h3>Transparência</h3>
+
+                            <p>
+                                Consulte informações
+                                <span className="quebra-linha">
+                                    de forma acessível.
+                                </span>
+                            </p>
+                        </div>
+
                     </div>
 
                 </div>
 
-            </div>
+            </section>
 
-            <div className="lado-direito">
+            {/* LADO DIREITO */}
+
+            <section className="lado-direito">
 
                 <div className="container-info-lado-direito">
 
@@ -199,9 +207,13 @@ export default function Login() {
                         <form onSubmit={realizarLogin}>
 
                             <div className="inputs">
-                                <p>E-mail</p>
+
+                                <label htmlFor="email">
+                                    E-mail
+                                </label>
 
                                 <input
+                                    id="email"
                                     className="input-person"
                                     type="email"
                                     placeholder="seu@email.com"
@@ -209,14 +221,20 @@ export default function Login() {
                                     onChange={(e) =>
                                         setEmail(e.target.value)
                                     }
+                                    autoComplete="email"
                                     required
                                 />
+
                             </div>
 
                             <div className="input-person2">
-                                <p>Senha</p>
+
+                                <label htmlFor="senha">
+                                    Senha
+                                </label>
 
                                 <input
+                                    id="senha"
                                     className="input-div"
                                     type="password"
                                     placeholder="Digite sua senha"
@@ -224,12 +242,17 @@ export default function Login() {
                                     onChange={(e) =>
                                         setSenha(e.target.value)
                                     }
+                                    autoComplete="current-password"
                                     required
                                 />
 
-                                <a href="/esqueci-senha">
+                                <a
+                                    href="/esqueci-senha"
+                                    className="link-esqueci-senha"
+                                >
                                     Esqueceu sua senha?
                                 </a>
+
                             </div>
 
                             <div className="botao-acao-container">
@@ -257,7 +280,11 @@ export default function Login() {
                             </div>
 
                             {mensagem && (
-                                <p className="mensagem-login">
+                                <p
+                                    className="mensagem-login"
+                                    role="alert"
+                                >
+                                    <i className="bi bi-exclamation-circle"></i>
                                     {mensagem}
                                 </p>
                             )}
@@ -267,12 +294,10 @@ export default function Login() {
                         <div className="aviso">
                             <p>
                                 <i className="bi bi-shield-check"></i>
+
                                 Seus dados estão protegidos e são usados
-                                apenas
-                                <span className="quebra-linha">
-                                    para melhorar sua experiência na
-                                    plataforma.
-                                </span>
+                                apenas para melhorar sua experiência na
+                                plataforma.
                             </p>
                         </div>
 
@@ -280,8 +305,8 @@ export default function Login() {
 
                 </div>
 
-            </div>
+            </section>
 
-        </section>
+        </main>
     );
 }
