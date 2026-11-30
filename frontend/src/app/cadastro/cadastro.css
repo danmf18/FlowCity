@@ -1,479 +1,484 @@
-*{
-    margin: 0;
-    padding: 0;
+
+/* =========================================
+   ESTRUTURA GERAL
+========================================= */
+
+.page-cadastro,
+.page-cadastro * {
     box-sizing: border-box;
-    
 }
 
-.page-login{
-    display: flex;
+.page-cadastro {
     width: 100%;
     min-height: 100vh;
-  
-    
+    display: flex;
+    background: #ffffff;
+    color: #101b2d;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.lado-esquerdo {
-    background-image: url(/imagens/lado-esquerdo.png);
+/* =========================================
+   PAINEL ESQUERDO
+========================================= */
+
+.cadastro-lado-esquerdo {
+    width: 55%;
+    min-height: 100vh;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image: url("/imagens/lado-esquerdo.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-
-
-    padding: 120px 150px 50px;
-    width: 55%;
-    min-height: 100vh;
 }
 
-.text-lado-esquerdo {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-bottom: 10px;
-}
-
-.img-logo{
-    width: 250px;
-}
-
-.lado-esquerdo {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.icon {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.icon i {
-    color: rgb(37, 77, 255);
-    font-size: 30px;
-}
-
-
-
-.quebra-linha {
-    display: block;
-}
-
-.icon-lado-esquerdo{
-    display: flex;
-    gap: 30px;
-}
-
-.icon-lado-esquerdo p {
-    font-size: 12px;
-}
-
-.icon-lado-esquerdo h3{
-    font-size: 18px;
-}
-
-/* Lado Direito do Site */
-
-.lado-direito{
-    width: 40%;
-    min-height: 100vh;
-   
-    display: flex   ;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-   
-}
-
-.container-info-lado-direito {
-    display: flex;
-    flex-direction: column;
-    gap: 35px;    
-}
-
-.text-lado-direito {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.text-lado-direito h2 {
-    font-size: 35px;
-}
-
-.forms-login {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.forms-login form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-   
-
-    gap: 40px;
-}
-
-.input-person {
-    border: 1px solid rgba(214, 214, 214, 0.788);
-
-    width: 400px;
-    height: 48px;
-    border-radius: 6px;
-}
-
-.input-div {
-    border: 1px solid rgba(214, 214, 214, 0.788);
-
-    width: 400px;
-    height: 48px;
-    border-radius: 6px;
-}
-
-.input-person2 {
-    display: flex;
-    flex-direction: column;
-    
-}
-.input-person2 a {
-    color: rgb(37, 77, 255);
-    padding-top: 8px;
-    text-align: right;
-    font-size: 14px;
-}
-
-.botao-acao-container {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-
+.cadastro-card-apresentacao {
     width: 100%;
-    margin-bottom: 20px;
-}
+    max-width: 560px;
+    padding: 38px 40px;
 
-.botao-acao {
-    color: white;
-    background-color: rgb(37, 77, 255);
-    border-radius: 7px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 13px;
-    
-}
-.botao-acao2 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 13px;
-    border-radius: 7px;
-    border: 1px solid rgb(37, 77, 255);
+    gap: 25px;
+
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2457c5;
+    border-radius: 16px;
+
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.10);
 }
 
-.botao-acao2 i {
-    color: rgb(0, 27, 150);
+.cadastro-logo {
+    display: block;
+    width: 175px;
+    max-width: 100%;
+    height: auto;
+}
+
+.cadastro-texto-esquerdo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cadastro-texto-esquerdo h1 {
+    margin: 0;
+    color: #101b2d;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.cadastro-texto-esquerdo h1 span {
+    color: #2457c5;
+}
+
+.cadastro-texto-esquerdo p {
+    margin: 0;
+    color: #475569;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   BENEFÍCIOS
+========================================= */
+
+.cadastro-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.cadastro-beneficio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.cadastro-beneficio i {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #2457c5;
+    background: rgba(36, 87, 197, 0.09);
+    border-radius: 8px;
     font-size: 20px;
 }
 
-.botao-acao2 a {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.aviso {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 13px;
-}
-
-
-*{
+.cadastro-beneficio h3 {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    
+    color: #101b2d;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.page-login{
-    display: flex;
-    width: 100%;
+.cadastro-beneficio p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+
+/* =========================================
+   PAINEL DIREITO
+========================================= */
+
+.cadastro-lado-direito {
+    width: 45%;
     min-height: 100vh;
-  
-    
-}
-
-.lado-esquerdo {
-    background-image: url(/imagens/lado-esquerdo.png);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
+    padding: 45px 30px;
 
     display: flex;
-    flex-direction: column;
-    gap: 25px;
-
-
-    padding: 120px 150px 50px;
-    width: 55%;
-    min-height: 100vh;
-}
-
-.text-lado-esquerdo {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-bottom: 10px;
-}
-
-.img-logo{
-    width: 250px;
-}
-
-.lado-esquerdo {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.icon {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.icon i {
-    color: rgb(37, 77, 255);
-    font-size: 30px;
-}
-
-
-
-.quebra-linha {
-    display: block;
-}
-
-.icon-lado-esquerdo{
-    display: flex;
-    gap: 30px;
-}
-
-.icon-lado-esquerdo p {
-    font-size: 12px;
-}
-
-.icon-lado-esquerdo h3{
-    font-size: 18px;
-}
-
-/* Lado Direito do Site */
-
-.lado-direito{
-    width: 40%;
-    min-height: 100vh;
-   
-    display: flex   ;
     align-items: center;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-   
 }
 
-.container-info-lado-direito {
-    display: flex;
-    flex-direction: column;
-    gap: 35px;    
+.cadastro-container-formulario {
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
 }
 
-.text-lado-direito {
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cadastro-cabecalho {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 28px;
 }
 
-.text-lado-direito h2 {
-    font-size: 35px;
+.cadastro-etiqueta {
+    color: #2457c5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
 }
 
-.forms-login {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.cadastro-cabecalho h2 {
+    margin: 0;
+    color: #101b2d;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
 }
 
-.forms-login form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-   
-
-    gap: 40px;
+.cadastro-cabecalho p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-.input-person {
-    border: 1px solid rgba(214, 214, 214, 0.788);
+/* =========================================
+   FORMULÁRIO
+========================================= */
 
-    width: 400px;
-    height: 48px;
-    border-radius: 6px;
-}
-
-.botao-acao-container {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-
+.cadastro-formulario {
     width: 100%;
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
 }
 
-.botao-acao {
-    color: white;
-    background-color: rgb(37, 77, 255);
+.cadastro-campo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.cadastro-campo label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cadastro-campo input,
+.cadastro-campo select {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+
+    color: #101b2d;
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
     border-radius: 7px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 13px;
-    
+
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-input {
-    padding-left: 16px;
-    padding-right: 16px;
+.cadastro-campo input::placeholder {
+    color: #94a3b8;
 }
 
+.cadastro-campo input:focus,
+.cadastro-campo select:focus {
+    border-color: #2457c5;
+    box-shadow: 0 0 0 3px rgba(36, 87, 197, 0.10);
+}
 
+.cadastro-campo input:disabled,
+.cadastro-campo select:disabled {
+    background: #f3f5f8;
+    color: #64748b;
+    cursor: not-allowed;
+}
 
-/* Botão de cadastro */
-.botao-acao button {
-    width: 100%;
-    border: none;
+.cadastro-campo select {
     cursor: pointer;
-    font: inherit;
+}
+
+.cadastro-campo small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.cadastro-mensagem {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    padding: 12px;
+    border-radius: 7px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cadastro-mensagem i {
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.cadastro-mensagem.erro {
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+}
+
+.cadastro-mensagem.sucesso {
+    color: #067647;
+    background: #ecfdf3;
+    border: 1px solid #abefc6;
+}
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.cadastro-botao {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 5px;
+    padding: 0 18px;
+
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    transition: 0.3s ease;
+
+    color: #ffffff;
+    background: #2457c5;
+
+    border: none;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.botao-acao button:disabled {
+.cadastro-botao:hover:not(:disabled) {
+    background: #173d91;
+    transform: translateY(-1px);
+}
+
+.cadastro-botao:disabled {
     opacity: 0.65;
     cursor: not-allowed;
 }
 
-/* Mensagens de cadastro */
-.mensagem-cadastro {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-    margin-top: 15px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    font-size: 14px;
+.cadastro-botao i {
+    font-size: 17px;
 }
 
-.mensagem-cadastro.erro {
-    color: #b42318;
-    background-color: #fef3f2;
-    border: 1px solid #fecdca;
-}
+/* =========================================
+   LINK PARA LOGIN
+========================================= */
 
-.mensagem-cadastro.sucesso {
-    color: #067647;
-    background-color: #ecfdf3;
-    border: 1px solid #abefc6;
-}
-
-.link-login-cadastro {
+.cadastro-link-login {
+    margin-top: 22px;
     text-align: center;
-    margin-top: 18px;
 }
 
-.link-login-cadastro a {
+.cadastro-link-login p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.cadastro-link-login a {
     color: #2457c5;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
 }
 
-
-/* Campo de seleção do município */
-.select-municipio {
-    background-color: #fff;
-    color: #333;
-    cursor: pointer;
-    padding-left: 16px;
-    padding-right: 12px;
+.cadastro-link-login a:hover {
+    text-decoration: underline;
 }
 
-.select-municipio:disabled {
-    background-color: #f3f5f8;
-    cursor: not-allowed;
-}
+/* =========================================
+   AVISO
+========================================= */
 
-/* Garantir o mesmo tamanho dos campos */
-.inputs {
-    width: 400px;
+.cadastro-aviso {
+    margin-top: 25px;
+    padding-top: 18px;
+
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 8px;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: #64748b;
+    font-size: 11px;
+    text-align: center;
 }
 
-.inputs p {
-    margin: 0;
+.cadastro-aviso i {
+    color: #2457c5;
+    font-size: 14px;
 }
 
-/* CAMPOS DA PÁGINA DE CADASTRO */
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
-.inputs input,
-.inputs select,
-.input-person,
-.input-div {
-    background-color: #FFFFFF !important;
-    color: #101B2D !important;
-    border: 1px solid #CBD5E1;
-    border-radius: 7px;
+@media (max-width: 1100px) {
+    .cadastro-lado-esquerdo {
+        width: 50%;
+        padding: 30px;
+    }
+
+    .cadastro-lado-direito {
+        width: 50%;
+        padding: 35px 25px;
+    }
+
+    .cadastro-card-apresentacao {
+        padding: 30px;
+    }
+
+    .cadastro-beneficios {
+        gap: 10px;
+    }
 }
 
-.inputs input::placeholder,
-.input-person::placeholder,
-.input-div::placeholder {
-    color: #94A3B8;
+@media (max-width: 800px) {
+    .page-cadastro {
+        flex-direction: column;
+    }
+
+    .cadastro-lado-esquerdo {
+        width: 100%;
+        min-height: auto;
+        padding: 35px 20px;
+    }
+
+    .cadastro-card-apresentacao {
+        max-width: 560px;
+    }
+
+    .cadastro-lado-direito {
+        width: 100%;
+        min-height: auto;
+        padding: 45px 22px;
+    }
+
+    .cadastro-container-formulario {
+        max-width: 520px;
+    }
 }
 
-/* BOTÃO CRIAR CONTA */
+@media (max-width: 480px) {
+    .cadastro-lado-esquerdo {
+        padding: 22px 15px;
+    }
 
-.botao-acao {
-    background-color: #2457C5 !important;
-    border: none;
-    padding: 0;
-    overflow: hidden;
-}
+    .cadastro-card-apresentacao {
+        padding: 25px 22px;
+        gap: 20px;
+    }
 
-.botao-acao button {
-    width: 100%;
-    min-height: 48px;
-    background-color: #2457C5 !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    cursor: pointer;
-    font-size: 16px;
-    border-radius: 7px;
-}
+    .cadastro-logo {
+        width: 145px;
+    }
 
-.botao-acao button:hover {
-    background-color: #173D91 !important;
+    .cadastro-texto-esquerdo h1 {
+        font-size: 27px;
+    }
+
+    .cadastro-beneficios {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cadastro-beneficio {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        column-gap: 12px;
+    }
+
+    .cadastro-beneficio i {
+        grid-row: span 2;
+    }
+
+    .cadastro-beneficio h3 {
+        align-self: end;
+    }
+
+    .cadastro-beneficio p {
+        align-self: start;
+    }
+
+    .cadastro-lado-direito {
+        padding: 35px 20px;
+    }
+
+    .cadastro-cabecalho h2 {
+        font-size: 28px;
+    }
 }
