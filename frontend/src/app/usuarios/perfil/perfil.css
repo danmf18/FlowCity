@@ -1,0 +1,317 @@
+
+/* =========================================
+   ALERTABC — MEU PERFIL
+========================================= */
+
+.user-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.user-page-heading h1 {
+    margin: 0;
+    color: #101b2d;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.user-page-heading p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   PAINÉIS
+========================================= */
+
+.user-panel {
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 27, 45, 0.035);
+}
+
+.user-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.user-panel-header h3 {
+    margin: 0;
+    color: #101b2d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =========================================
+   CABEÇALHO DO PERFIL
+========================================= */
+
+.user-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+    margin-bottom: 28px;
+    background: #f7f9fc;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+}
+
+.user-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    color: #2457c5;
+    background: #eaf0ff;
+    border-radius: 50%;
+    font-size: 29px;
+}
+
+.user-profile-header h2 {
+    margin: 0 0 5px;
+    color: #101b2d;
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.user-profile-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+.user-form {
+    width: 100%;
+}
+
+.user-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.user-form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+}
+
+.user-form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-form-group input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    color: #101b2d;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.user-form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.user-form-group input:hover {
+    border-color: #aab8ca;
+}
+
+.user-form-group input:focus {
+    border-color: #2457c5;
+    box-shadow: 0 0 0 3px rgba(36, 87, 197, 0.11);
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f4;
+}
+
+.user-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 19px;
+    color: #ffffff;
+    background: #2457c5;
+    border: 1px solid #2457c5;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.user-btn-primary:hover:not(:disabled) {
+    background: #1c46a3;
+    border-color: #1c46a3;
+    transform: translateY(-1px);
+}
+
+.user-btn-primary:focus-visible {
+    outline: 3px solid rgba(36, 87, 197, 0.2);
+    outline-offset: 2px;
+}
+
+.user-btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.user-btn-primary i {
+    font-size: 15px;
+}
+
+/* =========================================
+   ALERTAS
+========================================= */
+
+.user-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.user-alert-success {
+    color: #166534;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.user-alert-error {
+    color: #b42318;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.user-alert-info {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+/* =========================================
+   CARREGAMENTO
+========================================= */
+
+.usuarios-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 350px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.usuarios-loading .spinner-border {
+    width: 32px;
+    height: 32px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+    .user-page-heading h1 {
+        font-size: 24px;
+    }
+
+    .user-panel {
+        padding: 20px;
+    }
+
+    .user-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .user-profile-header {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-page-heading {
+        margin-bottom: 20px;
+    }
+
+    .user-page-heading h1 {
+        font-size: 22px;
+    }
+
+    .user-panel {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .user-profile-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .user-profile-header h2 {
+        font-size: 16px;
+    }
+
+    .user-profile-header p {
+        font-size: 12px;
+    }
+
+    .user-form-actions {
+        justify-content: stretch;
+    }
+
+    .user-btn-primary {
+        width: 100%;
+    }
+}
