@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import css from "./perfil.css";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
 
